@@ -81,13 +81,7 @@ Manage several client accounts from one connection with the partner endpoint `ht
 
 ## Pricing
 
-The MCP server is available on every Inrō plan. Free accounts are rate limited, Pro (from EUR 12.99 per month, with a 14-day free trial) has much higher limits.
-
-| Calls to tools | Free | Pro |
-| -------------- | ---- | ------ |
-| Per minute     | 20   | 1,000  |
-| Per hour       | 100  | 10,000 |
-| Per day        | 500  | 100,000 |
+The MCP server is available on every Inrō plan. Free accounts have hourly and daily limits on tool calls. Pro (from EUR 12.99 per month, with a 14-day free trial) has much higher limits.
 
 Limits are per Inrō organization and shared with the REST API. A call over a limit returns a `rate_limited` error with the time it resets, and the assistant is told to stop until then. `get_organization_info` shows the current usage.
 

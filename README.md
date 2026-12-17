@@ -9,7 +9,7 @@ Hosted, nothing to install. Built on Meta's official Instagram API (Inrō is a M
 | Server URL    | `https://api.inro.social/mcp`                                                            |
 | Transport     | Streamable HTTP, MCP protocol 2025-11-25                                                 |
 | Auth          | OAuth 2.1 (PKCE, dynamic client registration), or a private API token from Inrō settings |
-| Requires      | An Inrō Pro plan or free trial, and an Instagram Business or Creator account             |
+| Requires      | An Inrō account (free or Pro) and an Instagram Business or Creator account               |
 | Tools         | 44, each covering a group of related actions                                             |
 
 ## What your assistant can do
@@ -25,7 +25,7 @@ Hosted, nothing to install. Built on Meta's official Instagram API (Inrō is a M
 ## Connect
 
 > [!IMPORTANT]
-> You need an Inrō account before connecting. [Sign up free](https://app.inro.social/users/sign_up?utm_source=github&utm_medium=repo&utm_campaign=instagram-mcp), then connect your Instagram account in Inrō and start the 14-day Pro trial.
+> You need an Inrō account before connecting. [Sign up free](https://app.inro.social/users/sign_up?utm_source=github&utm_medium=repo&utm_campaign=instagram-mcp), then connect your Instagram account in Inrō.
 
 **Claude (claude.ai or Claude Desktop):** Settings, Connectors, Add custom connector, then paste `https://api.inro.social/mcp` and sign in to Inrō.
 
@@ -81,7 +81,15 @@ Manage several client accounts from one connection with the partner endpoint `ht
 
 ## Pricing
 
-Inrō has a free plan. The MCP server needs Inrō Pro (from EUR 12.99 per month, with a 14-day free trial). Free accounts can connect and are shown how to upgrade.
+The MCP server is available on every Inrō plan. Free accounts are rate limited, Pro (from EUR 12.99 per month, with a 14-day free trial) has much higher limits.
+
+| Calls to tools | Free | Pro |
+| -------------- | ---- | ------ |
+| Per minute     | 20   | 1,000  |
+| Per hour       | 100  | 10,000 |
+| Per day        | 500  | 100,000 |
+
+Limits are per Inrō organization and shared with the REST API. A call over a limit returns a `rate_limited` error with the time it resets, and the assistant is told to stop until then. `get_organization_info` shows the current usage.
 
 ## Links
 
